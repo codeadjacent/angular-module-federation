@@ -1,5 +1,7 @@
 # 🏗️ Angular Module Federation – Docker Compose
 
+> This project was vibed coded using antigravity, claude opus 4.6 and gemini 3.0 pro
+
 Micro-Frontend-Architektur mit **Angular 21**, **Native Federation** und **Docker Compose**.
 
 > **Zero-Install**: `docker compose up --build` – keine lokale Node/Angular-Installation nötig.

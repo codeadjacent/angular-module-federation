@@ -19,6 +19,7 @@ import { LayoutService } from '@/app/layout/service/layout.service';
         <i class="pi pi-bars"></i>
       </button>
       <a class="layout-topbar-logo" routerLink="/">
+        hi
         <img class="h-12" src="/assets/images/rib-logo.png" alt="Logo" />
       </a>
     </div>

@@ -2,12 +2,8 @@
   "name": "angular-mfe-workspace",
   "version": "0.0.0",
   "scripts": {
-    "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
-    "test": "ng test",
-    "lint": "ng lint",
+    "dev:up": "docker-compose -f docker-compose.dev.yml up --watch --build",
+    "dev:down": "docker-compose -f docker-compose.dev.yml down",
     "format": "prettier --write \"projects/**/*.{ts,html,scss,json}\""
   },
   "private": true,

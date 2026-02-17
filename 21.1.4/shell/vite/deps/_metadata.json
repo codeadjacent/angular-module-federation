@@ -1,0 +1,21 @@
+{
+  "hash": "42f4a736",
+  "configHash": "7bfc6c17",
+  "lockfileHash": "a9090d00",
+  "browserHash": "aa7f9cb7",
+  "optimized": {
+    "@angular-architects/native-federation": {
+      "src": "../../../../../../node_modules/@angular-architects/native-federation/src/index.js",
+      "file": "@angular-architects_native-federation.js",
+      "fileHash": "2baaf440",
+      "needsInterop": false
+    },
+    "es-module-shims": {
+      "src": "../../../../../../node_modules/es-module-shims/dist/es-module-shims.js",
+      "file": "es-module-shims.js",
+      "fileHash": "8f84f9e6",
+      "needsInterop": true
+    }
+  },
+  "chunks": {}
+}

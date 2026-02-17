@@ -1,0 +1,31 @@
+{
+  "hash": "07c434df",
+  "configHash": "5bd043cd",
+  "lockfileHash": "a9090d00",
+  "browserHash": "0ca53dc1",
+  "optimized": {
+    "@angular-architects/native-federation": {
+      "src": "../../../../../../node_modules/@angular-architects/native-federation/src/index.js",
+      "file": "@angular-architects_native-federation.js",
+      "fileHash": "38bf20d7",
+      "needsInterop": false
+    },
+    "@primeuix/themes/aura": {
+      "src": "../../../../../../node_modules/@primeuix/themes/dist/aura/index.mjs",
+      "file": "@primeuix_themes_aura.js",
+      "fileHash": "c98c3daf",
+      "needsInterop": false
+    },
+    "es-module-shims": {
+      "src": "../../../../../../node_modules/es-module-shims/dist/es-module-shims.js",
+      "file": "es-module-shims.js",
+      "fileHash": "6d5f2441",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "chunk-VUJOFXKG": {
+      "file": "chunk-VUJOFXKG.js"
+    }
+  }
+}
