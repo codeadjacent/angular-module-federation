@@ -13,6 +13,7 @@ Micro-Frontend-Architektur mit **Angular 21**, **Native Federation** und **Docke
 │  /               → Shell (:4200)                 │
 │  /mfe-dashboard/ → Dashboard MFE (:4201)         │
 │  /mfe-settings/  → Settings MFE (:4202)          │
+│  /mfe-uikit/     → UIKit MFE (:4203)             │
 └──────────────────────────────────────────────────┘
 ```
 
@@ -22,6 +23,7 @@ Micro-Frontend-Architektur mit **Angular 21**, **Native Federation** und **Docke
 | **Shell**     | 4200 | Host-App mit Layout + Routing |
 | **Dashboard** | 4201 | Remote MFE – Statistik-Karten |
 | **Settings**  | 4202 | Remote MFE – Einstellungen    |
+| **UIKit**     | 4203 | Remote MFE – UI-Komponenten   |
 
 ## Quick Start
 
@@ -50,6 +52,7 @@ docker compose -f docker-compose-dev.yaml up --build
   - Shell: [http://localhost:4200](http://localhost:4200)
   - Dashboard: [http://localhost:4201](http://localhost:4201)
   - Settings: [http://localhost:4202](http://localhost:4202)
+  - UIKit: [http://localhost:4203](http://localhost:4203)
 
 > **Hinweis**: Da `ng serve` im Polling-Modus läuft (notwendig für Docker auf Mac/Windows), kann der Reload 1-2 Sekunden verzögert sein.
 
@@ -85,6 +88,7 @@ npx ng build shared-ui --watch
 npx ng serve shell --port 4200
 npx ng serve mfe-dashboard --port 4201
 npx ng serve mfe-settings --port 4202
+npx ng serve mfe-uikit --port 4203
 ```
 
 ## Tech Stack
@@ -138,6 +142,7 @@ angular-mfe-workspace/
 │   ├── shell/                    # Host-App
 │   ├── mfe-dashboard/            # Remote 1
 │   ├── mfe-settings/             # Remote 2
+│   ├── mfe-uikit/                # Remote 3
 │   └── shared-ui/                # Shared Library
 ├── eslint.config.js
 ├── .prettierrc

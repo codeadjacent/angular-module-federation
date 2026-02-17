@@ -37,3 +37,53 @@ Both projects compile cleanly:
 ✔ mfe-dashboard → dist/mfe-dashboard (1.05s)
 ✔ shell         → dist/shell         (3.78s)
 ```
+
+---
+
+# UIKit → mfe-uikit Migration
+
+## What Changed
+
+### New project: `projects/mfe-uikit/`
+
+| Path                                       | Purpose                                               |
+| ------------------------------------------ | ----------------------------------------------------- |
+| `federation.config.js`                     | Exposes `./Routes` → `uikit.routes.ts`                |
+| `src/main.ts`                              | Federation init entry point                           |
+| `src/bootstrap.ts`                         | Angular bootstrap                                     |
+| `src/app/app.ts`                           | Root component with `<router-outlet />`               |
+| `src/app/app.config.ts`                    | PrimeNG, animations, HttpClient                       |
+| `src/app/app.routes.ts`                    | Standalone routes (imports UIKit children)            |
+| `src/index.html` / `src/styles.scss`       | Standard scaffolding                                  |
+| `tsconfig.app.json` / `tsconfig.spec.json` | TypeScript config with `@/*` path alias               |
+| `src/app/pages/uikit/`                     | 15 UIKit demo components + routes (copied from shell) |
+| `src/app/pages/service/`                   | 5 services: product, customer, country, node, photo   |
+| `src/app/layout/service/layout.service.ts` | Compile-time copy for `chartdemo.ts`                  |
+
+### Modified files
+
+| File                                                                                                                                                               | Change                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| [app.routes.ts](file:///Users/hanche/development/angular-module-federation/angular-mfe-workspace/projects/shell/src/app/app.routes.ts)                             | `loadChildren` → `loadRemoteModule('mfe-uikit', './Routes')` |
+| [federation.manifest.json](file:///Users/hanche/development/angular-module-federation/angular-mfe-workspace/projects/shell/public/assets/federation.manifest.json) | Added `mfe-uikit` → port 4203                                |
+| [angular.json](file:///Users/hanche/development/angular-module-federation/angular-mfe-workspace/angular.json)                                                      | Added `mfe-uikit` project (port 4203)                        |
+| [docker-compose.dev.yml](file:///Users/hanche/development/angular-module-federation/angular-mfe-workspace/docker-compose.dev.yml)                                  | Added `mfe-uikit` service + gateway dependency               |
+| [gateway.conf](file:///Users/hanche/development/angular-module-federation/angular-mfe-workspace/nginx/gateway.conf)                                                | Added `uikit_upstream` + `/mfe-uikit/` location              |
+| [README.md](file:///Users/hanche/development/angular-module-federation/angular-mfe-workspace/README.md)                                                            | Added mfe-uikit to all sections                              |
+
+### Deleted
+
+- `shell/src/app/pages/uikit/` (entire folder — moved to MFE)
+
+## Issues Encountered
+
+1. **esbuild path aliases**: Same as dashboard — federation's esbuild cannot resolve `@/*` path aliases. Fixed by rewriting all `@/app/...` imports to relative paths (`../service/...`, `../../layout/service/...`).
+2. **Infinite redirect**: Shell's `{ path: '**', redirectTo: 'notfound' }` caused an infinite redirect loop. Fixed by using absolute path: `redirectTo: '/notfound'`.
+
+## Build Verification
+
+```
+✔ mfe-uikit builds and serves on port 4203
+✔ shell rebuilds with remote module loading for uikit routes
+✔ All 4 services start in Docker Compose
+```
