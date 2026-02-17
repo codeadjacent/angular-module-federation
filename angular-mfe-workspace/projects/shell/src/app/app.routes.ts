@@ -1,16 +1,14 @@
 import { Routes } from '@angular/router';
 import { loadRemoteModule } from '@angular-architects/native-federation';
 import { AppLayout } from './layout/component/app.layout';
-import { Dashboard } from './pages/dashboard/dashboard';
 
 export const routes: Routes = [
   {
     path: '',
     component: AppLayout,
     children: [
-      { path: '', component: Dashboard },
       {
-        path: 'mfe-dashboard',
+        path: '',
         loadComponent: () => loadRemoteModule('mfe-dashboard', './Component').then((m) => m.App),
       },
       {
