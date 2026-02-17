@@ -1,0 +1,86 @@
+services:
+  shell:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      args:
+        PROJECT_NAME: shell
+    image: shell:dev
+    ports:
+      - '4200:4200'
+    volumes:
+      - /app/node_modules
+    container_name: shell
+    develop:
+      watch:
+        - action: sync
+          path: ./projects/shell
+          target: /app/projects/shell
+        - action: sync
+          path: ./projects/shared-ui
+          target: /app/projects/shared-ui
+        - action: rebuild
+          path: ./package-lock.json
+
+  mfe-dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      args:
+        PROJECT_NAME: mfe-dashboard
+    image: mfe-dashboard:dev
+    ports:
+      - '4201:4201'
+    volumes:
+      - /app/node_modules
+    container_name: mfe-dashboard
+    develop:
+      watch:
+        - action: sync
+          path: ./projects/mfe-dashboard
+          target: /app/projects/mfe-dashboard
+        - action: sync
+          path: ./projects/shared-ui
+          target: /app/projects/shared-ui
+        - action: rebuild
+          path: ./package-lock.json
+
+  mfe-settings:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      args:
+        PROJECT_NAME: mfe-settings
+    image: mfe-settings:dev
+    ports:
+      - '4202:4202'
+    volumes:
+      - /app/node_modules
+    container_name: mfe-settings
+    develop:
+      watch:
+        - action: sync
+          path: ./projects/mfe-settings
+          target: /app/projects/mfe-settings
+        - action: sync
+          path: ./projects/shared-ui
+          target: /app/projects/shared-ui
+        - action: rebuild
+          path: ./package-lock.json
+
+  gateway:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./nginx/gateway.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - '80:80'
+    depends_on:
+      - shell
+      - mfe-dashboard
+      - mfe-settings
+    networks:
+      - default
+
+networks:
+  default:
+    driver: bridge

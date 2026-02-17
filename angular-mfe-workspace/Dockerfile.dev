@@ -1,0 +1,14 @@
+FROM node:22-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm ci
+
+COPY . .
+
+ARG PROJECT_NAME=shell
+ENV PROJECT_NAME=${PROJECT_NAME}
+
+CMD npx ng serve ${PROJECT_NAME}

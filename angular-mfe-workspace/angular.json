@@ -118,7 +118,8 @@
 					},
 					"defaultConfiguration": "development",
 					"options": {
-						"port": 4200
+						"port": 4200,
+						"host": "0.0.0.0"
 					}
 				}
 			}
@@ -235,7 +236,8 @@
 					},
 					"defaultConfiguration": "development",
 					"options": {
-						"port": 4201
+						"port": 4201,
+						"host": "0.0.0.0"
 					}
 				}
 			}
@@ -352,7 +354,8 @@
 					},
 					"defaultConfiguration": "development",
 					"options": {
-						"port": 4202
+						"port": 4202,
+						"host": "0.0.0.0"
 					}
 				}
 			}
