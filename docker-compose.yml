@@ -35,6 +35,18 @@ services:
       - mfe-network
     restart: unless-stopped
 
+  mfe-uikit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PROJECT_NAME: mfe-uikit
+    ports:
+      - '4203:80'
+    networks:
+      - mfe-network
+    restart: unless-stopped
+
   gateway:
     image: nginx:1.27-alpine
     volumes:
@@ -45,6 +57,7 @@ services:
       - shell
       - mfe-dashboard
       - mfe-settings
+      - mfe-uikit
     networks:
       - mfe-network
     restart: unless-stopped

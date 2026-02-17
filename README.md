@@ -43,7 +43,7 @@ Für die aktive Entwicklung mit **Hot-Reload** innerhalb der Container:
 
 ```bash
 # Startet die Dev-Umgebung (ng serve)
-docker compose -f docker-compose-dev.yaml up --build
+docker compose -f docker-compose.dev.yml up --build
 ```
 
 ### Features der Dev-Umgebung
@@ -135,8 +135,10 @@ npm run test
 
 ```
 angular-mfe-workspace/
-├── docker-compose.yml
+├── docker-compose.yml            # Production (Nginx static)
+├── docker-compose.dev.yml        # Development (ng serve + watch)
 ├── Dockerfile                    # Multi-Stage (Node → Nginx)
+├── Dockerfile.dev                # Dev (ng serve mit Polling)
 ├── nginx/
 │   ├── app.conf                  # Nginx-Config pro App
 │   └── gateway.conf              # Reverse Proxy
