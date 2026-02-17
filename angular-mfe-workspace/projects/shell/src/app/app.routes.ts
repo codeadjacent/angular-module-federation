@@ -15,7 +15,10 @@ export const routes: Routes = [
         path: 'mfe-settings',
         loadComponent: () => loadRemoteModule('mfe-settings', './Component').then((m) => m.App),
       },
-      { path: 'uikit', loadChildren: () => import('./pages/uikit/uikit.routes') },
+      {
+        path: 'uikit',
+        loadChildren: () => loadRemoteModule('mfe-uikit', './Routes').then((m) => m.default),
+      },
       {
         path: 'documentation',
         loadComponent: () =>
@@ -33,5 +36,5 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/notfound/notfound').then((m) => m.Notfound),
   },
   { path: 'auth', loadChildren: () => import('./pages/auth/auth.routes') },
-  { path: '**', redirectTo: 'notfound' },
+  { path: '**', redirectTo: '/notfound' },
 ];

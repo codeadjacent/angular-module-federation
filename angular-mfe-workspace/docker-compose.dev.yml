@@ -86,6 +86,35 @@ services:
           path: ./.postcssrc.json
           target: /app/.postcssrc.json
 
+  mfe-uikit:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      args:
+        PROJECT_NAME: mfe-uikit
+    image: mfe-uikit:dev
+    ports:
+      - '4203:4203'
+    volumes:
+      - /app/node_modules
+    container_name: mfe-uikit
+    develop:
+      watch:
+        - action: sync
+          path: ./projects/mfe-uikit
+          target: /app/projects/mfe-uikit
+        - action: sync
+          path: ./projects/shared-ui
+          target: /app/projects/shared-ui
+        - action: rebuild
+          path: ./package-lock.json
+        - action: sync
+          path: ./tailwind.config.js
+          target: /app/tailwind.config.js
+        - action: sync
+          path: ./.postcssrc.json
+          target: /app/.postcssrc.json
+
   gateway:
     image: nginx:1.27-alpine
     volumes:
@@ -96,6 +125,7 @@ services:
       - shell
       - mfe-dashboard
       - mfe-settings
+      - mfe-uikit
     networks:
       - default
 
