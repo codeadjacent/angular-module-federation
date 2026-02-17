@@ -95,6 +95,7 @@ npx ng serve mfe-settings --port 4202
 | @angular-architects/native-federation | 21.x    |
 | Node.js (Docker)                      | 22      |
 | Nginx                                 | 1.27    |
+| Tailwind CSS                          | 3.x     |
 | ESLint + angular-eslint               | 21.x    |
 | Prettier                              | 3.x     |
 | Vitest                                | 4.x     |

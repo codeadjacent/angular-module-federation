@@ -21,6 +21,12 @@ services:
           target: /app/projects/shared-ui
         - action: rebuild
           path: ./package-lock.json
+        - action: sync
+          path: ./tailwind.config.js
+          target: /app/tailwind.config.js
+        - action: sync
+          path: ./.postcssrc.json
+          target: /app/.postcssrc.json
 
   mfe-dashboard:
     build:
@@ -44,6 +50,12 @@ services:
           target: /app/projects/shared-ui
         - action: rebuild
           path: ./package-lock.json
+        - action: sync
+          path: ./tailwind.config.js
+          target: /app/tailwind.config.js
+        - action: sync
+          path: ./.postcssrc.json
+          target: /app/.postcssrc.json
 
   mfe-settings:
     build:
@@ -67,6 +79,12 @@ services:
           target: /app/projects/shared-ui
         - action: rebuild
           path: ./package-lock.json
+        - action: sync
+          path: ./tailwind.config.js
+          target: /app/tailwind.config.js
+        - action: sync
+          path: ./.postcssrc.json
+          target: /app/.postcssrc.json
 
   gateway:
     image: nginx:1.27-alpine
