@@ -20,13 +20,16 @@
     "@angular/forms": "^21.1.0",
     "@angular/platform-browser": "^21.1.0",
     "@angular/router": "^21.1.0",
+    "@primeuix/themes": "^2.0.3",
     "@softarc/native-federation-node": "^3.3.4",
     "@types/lodash": "^4.17.23",
     "@types/luxon": "^3.7.1",
     "es-module-shims": "^1.5.12",
     "lodash": "^4.17.23",
     "luxon": "^3.7.2",
+    "primeng": "^21.1.1",
     "rxjs": "~7.8.0",
+    "tailwindcss-primeui": "^0.6.1",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
