@@ -1,14 +1,27 @@
+# Development Dockerfile – runs ng serve with live reload
 FROM node:22-alpine
 
 WORKDIR /app
 
-COPY package*.json ./
+# Install Angular CLI globally for convenience
+RUN npm install -g @angular/cli@21
 
+# Copy dependency files and install first for caching
+COPY package*.json ./
 RUN npm ci
 
+# Copy ALL project source + workspace config into the image
+# develop.watch sync will update files in /app/projects/ at runtime
 COPY . .
+
+# Build the shared-ui library (needed by all apps at serve-time)
+RUN npx ng build shared-ui
 
 ARG PROJECT_NAME=shell
 ENV PROJECT_NAME=${PROJECT_NAME}
 
+# Enable polling for file-watcher (required for Docker bind mounts on macOS/Windows, even with sync)
+ENV CHOKIDAR_USEPOLLING=true
+
+# Start ng serve
 CMD npx ng serve ${PROJECT_NAME}

@@ -33,9 +33,29 @@ docker compose up --build
 open http://localhost
 ```
 
-## Entwickler-Workflows
+## Development with Docker (Live Reload)
 
-### Einzelnen Container neu bauen
+Für die aktive Entwicklung mit **Hot-Reload** innerhalb der Container:
+
+```bash
+# Startet die Dev-Umgebung (ng serve)
+docker compose -f docker-compose-dev.yaml up --build
+```
+
+### Features der Dev-Umgebung
+
+- **Live Reload**: Änderungen an `src/` Dateien werden sofort in den Container gespiegelt (Volume Mounts).
+- **Shared UI Watcher**: Ein eigener Container überwacht Änderungen in `projects/shared-ui` und baut die Library automatisch neu.
+- **Port-Mapping**:
+  - Shell: [http://localhost:4200](http://localhost:4200)
+  - Dashboard: [http://localhost:4201](http://localhost:4201)
+  - Settings: [http://localhost:4202](http://localhost:4202)
+
+> **Hinweis**: Da `ng serve` im Polling-Modus läuft (notwendig für Docker auf Mac/Windows), kann der Reload 1-2 Sekunden verzögert sein.
+
+## Production Workflows
+
+### Einzelnen Container neu bauen (Production)
 
 ```bash
 docker compose up --build mfe-dashboard
