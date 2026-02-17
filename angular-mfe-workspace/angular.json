@@ -76,7 +76,8 @@
 							}
 						],
 						"styles": [
-							"projects/shell/src/styles.scss"
+							"projects/shell/src/styles.scss",
+                            "projects/shell/src/sakai-theme.css"
 						],
 						"polyfills": [
 							"es-module-shims"
